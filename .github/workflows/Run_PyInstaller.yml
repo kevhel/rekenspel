@@ -1,6 +1,7 @@
 name: Build Executable with PyInstaller
 
 on:
+  workflow_dispatch: 
   push:
     branches: [ "main" ]
 
