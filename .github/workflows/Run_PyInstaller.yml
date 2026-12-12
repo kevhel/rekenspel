@@ -1,0 +1,39 @@
+name: Build Executable with PyInstaller
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            artifact_name: rekenspel-linux
+            binary_path: dist/rekenspel
+          - os: windows-latest
+            artifact_name: rekenspel-windows
+            binary_path: dist/rekenspel.exe
+          - os: macos-latest
+            artifact_name: rekenspel-macos
+            binary_path: dist/rekenspel
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+
+      - name: Install dependencies
+        run: uv sync --frozen --no-dev
+
+      - name: Build executable with PyInstaller
+        run: uv run --with pyinstaller pyinstaller --onefile --name rekenspel src/rekenspel/main.py
+
+      - name: Upload executable artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact_name }}
+          path: ${{ matrix.binary_path }}
