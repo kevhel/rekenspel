@@ -59,9 +59,8 @@ jobs:
         run: |
           choco install innosetup --yes --no-progress
           $version = $env:GITHUB_REF_NAME.TrimStart("v")
-          "APP_VERSION=$version" | Out-File -FilePath $env:GITHUB_ENV -Append
           & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" `
-            "/DAppVersion=$version" packaging/windows/rekenspel.iss
+            "/DMyAppVersion=$version" packaging/windows/rekenspel.iss
 
       - name: Package macOS installer
         if: runner.os == 'macOS'
