@@ -1,18 +1,25 @@
 [project]
 name = "rekenspel"
 version = "0.1.0"
-description = "Add your description here"
+description = "Rekenspel voor rekensommen, met splitsingen"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
     "art>=6.5",
+    "blessed>=1.53.0",
     "colorama>=0.4.6",
+    "inquirer>=3.4.1",
     "numpy>=2.5.5",
 ]
 
 [project.scripts]
-rekenspel = "rekenspel:main"
+rekenspel = "rekenspel.main:main"
 
 [build-system]
 requires = ["uv_build>=0.12.5,<0.13.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pyinstaller>=6.22.3",
+]

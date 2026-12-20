@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Rekenspel
+Comment=Dutch arithmetic practice game
+Exec=rekenspel
+Icon=rekenspel
+Terminal=true
+Type=Application
+Categories=Education;
